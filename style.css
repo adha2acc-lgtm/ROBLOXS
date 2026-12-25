@@ -1,0 +1,52 @@
+:root{--bg:#0d0e13;--panel:rgba(30,32,42,.82);--line:#2d3040;--text:#f4f5f8;--dim:#989cad;--vio:#8b6cff;--bad:#ff8a93;--mono:ui-monospace,"Roboto Mono",Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg) linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 4px;color:var(--text);font:16px/1.45 system-ui,Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+#view{max-width:480px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 96px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.in{animation:in .25s ease-out}
+h1{font-size:1.55rem;letter-spacing:.04em;line-height:1.15}
+h2{font-size:1rem;letter-spacing:.06em}
+.dim{color:var(--dim);font-size:.9rem}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:3px 14px;display:grid;gap:10px;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font:600 1.5rem var(--mono)}
+label{display:grid;gap:5px;font-size:.85rem;color:var(--dim)}
+label.check{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--text)}
+input,select,textarea{font:inherit;color:var(--text);background:#12131a;border:1px solid var(--line);border-radius:6px;padding:11px;width:100%;min-height:46px}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--vio)}
+button{font:600 .9rem system-ui,sans-serif;letter-spacing:.05em;color:var(--text);background:#1b1d27;border:1px solid var(--line);border-radius:3px 10px;min-height:48px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.pri{background:var(--vio);border-color:var(--vio);color:#0d0a18}
+.bad{color:var(--bad)}
+.on{border-color:var(--vio);box-shadow:0 0 10px rgba(139,108,255,.25)}
+.trigger{min-height:124px;font-size:1.25rem;border-color:var(--vio);background:#201b38;box-shadow:inset 0 0 28px rgba(139,108,255,.22)}
+.pay{display:flex;gap:12px;align-items:center;text-align:left}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+#nav{position:fixed;bottom:0;left:0;right:0;display:none;background:#101117;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#nav.show{display:flex;justify-content:center}
+#nav button{flex:1;max-width:120px;background:none;border:0;display:grid;justify-items:center;gap:3px;font-size:.7rem;color:var(--dim)}
+#nav button.on{color:var(--vio);box-shadow:none}
+dialog{margin:auto;width:min(440px,calc(100% - 20px));max-height:94vh;overflow:auto;background:#161821;color:var(--text);border:1px solid var(--vio);border-radius:4px 18px;padding:16px}
+dialog::backdrop{background:rgba(5,5,9,.82)}
+dialog>div{display:grid;gap:10px}
+.quick button{min-height:42px;padding:4px}
+.hero{min-height:80vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center}
+.tower{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tower i{display:block;height:16px;border:1px solid var(--vio);background:rgba(139,108,255,.12);animation:rise 2.8s ease-in-out infinite}
+.spin{width:84px;height:84px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--vio);animation:spin .8s linear infinite;justify-self:center}
+.bar{height:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--vio);animation:fill 1.5s linear forwards}
+.tick{width:92px;height:92px;justify-self:center;color:var(--vio)}
+.tick path{stroke-dasharray:30;animation:draw .7s ease-out both}
+.center{text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;margin:auto;max-width:420px;background:#262938;border:1px solid var(--vio);padding:12px;border-radius:8px;display:none;z-index:9}
+.compact #view{gap:8px;padding-top:10px}.compact .panel{padding:9px;gap:6px}.compact .extra{display:none}.compact .trigger{min-height:96px}.compact dialog{padding:10px}.compact dialog>div{gap:6px}
+.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes in{from{opacity:0;transform:translateX(12px)}}
+@keyframes rise{50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes draw{from{stroke-dashoffset:30}}
